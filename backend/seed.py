@@ -1,15 +1,15 @@
 """Create MySQL database if it doesn't exist, then run seed."""
-import sys, os, re, pymysql
+import sys, os, re, secrets, pymysql
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from dotenv import load_dotenv
 load_dotenv()
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "mysql+pymysql://root:Ansh%400203@localhost:3306/hospital_management_system"
-)
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    print("ERROR: DATABASE_URL is not set. Copy backend/.env.example to backend/.env and fill it in.")
+    sys.exit(1)
 
 pattern = r"mysql\+pymysql://([^:]+):([^@]+)@([^:/]+):?(\d*)/(.+)"
 match = re.match(pattern, DATABASE_URL)
@@ -58,7 +58,7 @@ db = SessionLocal()
 try:
     # Admin user
     ADMIN_EMAIL = "admin@pharmacare.com"
-    ADMIN_PASSWORD = "Admin@1234"
+    ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD") or secrets.token_urlsafe(12)  # printed once below
     existing_admin = db.query(User).filter(User.email == ADMIN_EMAIL).first()
     if not existing_admin:
         admin = User(

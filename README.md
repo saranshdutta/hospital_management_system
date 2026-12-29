@@ -83,12 +83,13 @@ Set these in `backend/.env` (an example file is provided):
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | SQLAlchemy URL, e.g. `mysql+pymysql://USER:PASSWORD@localhost:3306/hospital_management_system` |
-| `SECRET_KEY` | Secret used to sign JWTs. Use a long random value. |
+| `DATABASE_URL` | **Required.** SQLAlchemy URL, e.g. `mysql+pymysql://USER:PASSWORD@localhost:3306/hospital_management_system` |
+| `SECRET_KEY` | **Required.** Secret used to sign JWTs. Use a long random value. |
 | `ALGORITHM` | JWT algorithm (default `HS256`) |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | Token lifetime (default `1440`) |
+| `ADMIN_PASSWORD` | Optional password for the seeded admin account |
 
-> **Note:** `seed.py` creates a demo admin account for local development. Change its credentials before deploying anywhere public.
+> **Admin account:** `seed.py` creates `admin@pharmacare.com`. Set `ADMIN_PASSWORD` in `.env` to choose its password; otherwise a random one is generated and printed once when you run the script.
 
 ## License
 
